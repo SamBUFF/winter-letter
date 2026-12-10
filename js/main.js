@@ -46,6 +46,7 @@ async function bootstrap() {
   const phaseBadgeEl = document.getElementById('phase-badge');
 
   const btnSound = document.getElementById('btn-sound');
+  const btnSleigh = document.getElementById('btn-sleigh');
   const btnScatter = document.getElementById('btn-scatter');
   const btnReplay = document.getElementById('btn-replay');
   const btnPause = document.getElementById('btn-pause');
@@ -73,6 +74,10 @@ async function bootstrap() {
       },
       onTitleReveal: () => {
         skyOverlayEl.classList.add('is-visible');
+      },
+      onSleighClick: () => {
+        audio.playSleighBells();
+        showToast('叮叮当！驯鹿圣诞雪车送上冬日祝福 ✦');
       }
     });
     treeScene.setTheme(settings.theme);
@@ -150,6 +155,13 @@ async function bootstrap() {
   });
 
   // Tree HUD Actions
+  btnSleigh.addEventListener('click', () => {
+    if (!treeScene) return;
+    const visible = treeScene.toggleSleigh();
+    btnSleigh.classList.toggle('is-active', visible);
+    showToast(visible ? '驯鹿圣诞雪车已启程 ✦' : '已隐藏驯鹿圣诞雪车');
+  });
+
   btnScatter.addEventListener('click', () => {
     if (!treeScene) return;
     const scattered = treeScene.toggleScatter();

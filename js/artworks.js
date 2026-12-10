@@ -156,6 +156,30 @@ export function createFrontCoverSVG() {
         <circle cx="294" cy="240" r="2.2" fill="#ffffff" opacity="0.7" />
         <circle cx="92" cy="280" r="1.8" fill="#ffffff" opacity="0.65" />
 
+        <!-- Crescent Moon & Gold-Foil Santa Reindeer Sleigh Silhouette -->
+        <path d="M298 152 A14 14 0 1 0 315 171 A11 11 0 1 1 298 152 Z" fill="#ffe7a3" opacity="0.9" />
+        <g transform="translate(86, 162) rotate(-8)" opacity="0.92">
+          <!-- Dotted golden stardust trail -->
+          <circle cx="-12" cy="24" r="1.2" fill="#ffe6a8" opacity="0.45" />
+          <circle cx="-4" cy="23" r="1.5" fill="#ffe6a8" opacity="0.6" />
+          <circle cx="4" cy="21" r="1.7" fill="#ffe6a8" opacity="0.75" />
+          <!-- Sleigh runners & body -->
+          <path d="M8 22 C12 25 24 25 28 21 C30 19 31 17 29 17" fill="none" stroke="url(#foilGold)" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M9 19 L26 19 L28 14 L23 14 L21 16 L12 16 L10 13 Z" fill="url(#foilGold)" />
+          <!-- Santa & gift sack -->
+          <circle cx="16" cy="12" r="2.3" fill="url(#foilGold)" />
+          <circle cx="12" cy="14" r="2.4" fill="#c9363f" />
+          <!-- Reins -->
+          <path d="M26 15 Q38 14 56 12" fill="none" stroke="#ffe7a6" stroke-width="0.7" opacity="0.75" />
+          <!-- Rear reindeer -->
+          <path d="M35 16 Q40 12 45 14 L47 10 L49 11 L47 15 L44 19 M37 16 L34 20 M42 16 L45 20" fill="none" stroke="url(#foilGold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M47 10 L46 7 M47 10 L49 7.5" fill="none" stroke="url(#foilGold)" stroke-width="0.9" stroke-linecap="round" />
+          <!-- Lead reindeer (Rudolph) -->
+          <path d="M51 13 Q56 9 61 11 L63 7 L65 8 L63 12 L60 16 M53 13 L50 17 M58 13 L61 17" fill="none" stroke="url(#foilGold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M63 7 L62 4 M63 7 L65 4.5" fill="none" stroke="url(#foilGold)" stroke-width="0.9" stroke-linecap="round" />
+          <circle cx="66" cy="8.5" r="1.3" fill="#ff5c72" />
+        </g>
+
         <!-- Snowy Hills -->
         <ellipse cx="205" cy="432" rx="180" ry="52" fill="#eef4fa" />
 

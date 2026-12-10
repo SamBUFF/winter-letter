@@ -228,4 +228,45 @@ export class WinterAudioController {
       this.scheduleNext();
     }
   }
+
+  playSleighBells() {
+    this.ensureContext();
+    if (!this.ctx || !this.masterGain) return;
+    const now = this.ctx.currentTime;
+    // Ensure audible master level even if triggered on direct sleigh tap
+    if (this.masterGain.gain.value < 0.1) {
+      this.masterGain.gain.setValueAtTime(0.45, now);
+    }
+
+    const bellFreqs = [2637, 3136, 3520, 4186, 3136, 3951];
+    bellFreqs.forEach((freq, idx) => {
+      const startAt = now + idx * 0.065;
+      const osc = this.ctx.createOscillator();
+      const overtone = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startAt);
+      overtone.type = 'triangle';
+      overtone.frequency.setValueAtTime(freq * 1.5, startAt);
+
+      const otGain = this.ctx.createGain();
+      otGain.gain.setValueAtTime(0.18, startAt);
+
+      g.gain.setValueAtTime(0.0001, startAt);
+      g.gain.linearRampToValueAtTime(0.09, startAt + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0005, startAt + 0.42);
+
+      osc.connect(g);
+      overtone.connect(otGain);
+      otGain.connect(g);
+      g.connect(this.masterGain);
+      g.connect(this.delayNode);
+
+      osc.start(startAt);
+      overtone.start(startAt);
+      osc.stop(startAt + 0.46);
+      overtone.stop(startAt + 0.46);
+    });
+  }
 }
